@@ -8,7 +8,7 @@ import Validador from "../components/validador/Validador.jsx";
 import ClienteFicticio from "../components/cliente/ClienteFicticio.jsx";
 import Historico from "../components/Historico.jsx";
 
-const CONTATO_ANUNCIO = "mailto:enzoraitz25@gmail.com?subject=Anúncio%20no%20Massa%20de%20Teste";
+const CONTATO_ANUNCIO = "mailto:enzoraitz12@gmail.com?subject=Anúncio%20no%20Massa%20de%20Teste";
 
 export default function Inicio({ preferencias, alterarPreferencia, historico, adicionarAoHistorico, limparHistorico, copiar, avisar }) {
     useTitulo("");
