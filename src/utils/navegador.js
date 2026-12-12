@@ -1,5 +1,5 @@
-/* Web APIs do navegador (Incremento 6 do Projeto 2): Clipboard, Blob + download,
-   Web Share. Não dependem de React, então ficam fora dos componentes. */
+/* Web APIs do navegador: Clipboard, Blob + download e Web Share.
+   Não dependem de React, então ficam fora dos componentes. */
 
 export async function copiarTexto(texto) {
     try {
@@ -27,9 +27,9 @@ export function baixarArquivo(nome, conteudo, tipoMime) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function nomeArquivo(extensao) {
+export function nomeArquivo(extensao, prefixo = "massa-de-teste") {
     const data = new Date().toISOString().slice(0, 10);
-    return `massa-de-teste-${data}.${extensao}`;
+    return `${prefixo}-${data}.${extensao}`;
 }
 
 // Exportações do gerador: itens = [{ tipo, valor }]
@@ -45,6 +45,24 @@ export function exportarCsv(itens) {
 
 export function exportarJson(itens) {
     baixarArquivo(nomeArquivo("json"), JSON.stringify(itens, null, 2), "application/json");
+}
+
+/* Exportação de registros com várias colunas (como os cartões).
+   colunas = [[chave, rótulo], ...]; linhas = [{ chave: valor }, ...] */
+export function exportarTabela(formato, prefixo, colunas, linhas) {
+    if (formato === "json") {
+        baixarArquivo(nomeArquivo("json", prefixo), JSON.stringify(linhas, null, 2), "application/json");
+        return;
+    }
+    if (formato === "csv") {
+        const texto = [colunas.map(([, rotulo]) => rotulo), ...linhas.map((l) => colunas.map(([chave]) => l[chave]))]
+            .map((campos) => campos.join(";"))
+            .join("\r\n");
+        baixarArquivo(nomeArquivo("csv", prefixo), "\uFEFF" + texto, "text/csv;charset=utf-8");
+        return;
+    }
+    const blocos = linhas.map((l) => colunas.map(([chave, rotulo]) => `${rotulo}: ${l[chave]}`).join("\r\n"));
+    baixarArquivo(nomeArquivo("txt", prefixo), blocos.join("\r\n\r\n"), "text/plain;charset=utf-8");
 }
 
 export const podeCompartilhar = typeof navigator !== "undefined" && typeof navigator.share === "function";

@@ -5,6 +5,7 @@ const BASE = import.meta.env.BASE_URL;
 // Âncoras da página inicial e uma rota própria para "Como funciona".
 const LINKS = [
     { para: { pathname: "/", hash: "#ferramenta" }, texto: "Gerar" },
+    { para: { pathname: "/", hash: "#cartoes" }, texto: "Cartões" },
     { para: { pathname: "/", hash: "#validar" }, texto: "Validar" },
     { para: { pathname: "/", hash: "#cliente" }, texto: "Cliente fictício" },
     { para: "/como-funciona", texto: "Como funciona", rota: true }

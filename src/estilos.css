@@ -733,6 +733,90 @@ footer p {
     }
 }
 
+/* Evita quebrar "EAN-13" no hífen */
+.sem-quebra {
+    white-space: nowrap;
+}
+
+/* Cartões de crédito e débito */
+.lista-cartoes {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 1rem 0 0.5rem;
+    list-style: none;
+}
+
+.lista-cartoes li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--linha);
+}
+
+.frente-cartao {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 16.5rem;
+    aspect-ratio: 1.586;
+    padding: 1rem 1.1rem;
+    border-radius: 0.8rem;
+    background: linear-gradient(135deg, #334155, #0f172a);
+    color: #f8fafc;
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.frente-topo,
+.frente-rodape {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.frente-topo strong {
+    font-family: system-ui, sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.frente-numero {
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+.frente-rodape span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bandeira-visa { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); }
+.bandeira-mastercard { background: linear-gradient(135deg, #7c2d12, #c2410c); }
+.bandeira-elo { background: linear-gradient(135deg, #111827, #374151); }
+.bandeira-amex { background: linear-gradient(135deg, #0e7490, #155e75); }
+.bandeira-hipercard { background: linear-gradient(135deg, #991b1b, #b91c1c); }
+.bandeira-diners { background: linear-gradient(135deg, #475569, #1e293b); }
+.bandeira-discover { background: linear-gradient(135deg, #9a3412, #ea580c); }
+.bandeira-jcb { background: linear-gradient(135deg, #065f46, #047857); }
+
+.dados-cartao {
+    align-content: start;
+}
+
+.copiar-cartao {
+    justify-self: start;
+}
+
 /* =====================================================================
    Mobile First: a base acima é o celular. As media queries abaixo só
    acrescentam o que muda em telas maiores (min-width).
@@ -797,6 +881,15 @@ footer p {
     .dados-cliente dd {
         margin-bottom: 0;
     }
+
+    .lista-cartoes li {
+        grid-template-columns: 16.5rem minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .copiar-cartao {
+        grid-column: 2;
+    }
 }
 
 /* Desktop: 960 px ou mais. Ferramentas à esquerda e anúncio 300 x 250 fixo à direita */
@@ -814,6 +907,6 @@ footer p {
         position: sticky;
         top: 4.5rem;
         grid-column: 2;
-        grid-row: 1 / span 4;
+        grid-row: 1 / span 5;
     }
 }

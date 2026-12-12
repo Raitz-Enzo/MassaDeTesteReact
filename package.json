@@ -21,5 +21,5 @@
     "oxlint": "^1.94.0",
     "vite": "^8.4.0"
   },
-  "description": "Massa de Teste em React: gerador e validador de CPF, CNPJ, CNPJ alfanumérico e EAN-13 para testes de software."
+  "description": "Massa de Teste em React: gerador e validador de CPF, CNPJ, CNPJ alfanumérico, EAN-13 e cartões de crédito e débito para testes de software."
 }

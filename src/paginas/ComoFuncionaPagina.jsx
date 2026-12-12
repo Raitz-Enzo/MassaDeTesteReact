@@ -8,7 +8,7 @@ export default function ComoFuncionaPagina() {
     return (
         <>
             <Topo etiqueta="Entenda os cálculos" titulo="Como os documentos são validados">
-                As regras de CPF, CNPJ e EAN-13 usadas pela ferramenta, e respostas para as dúvidas mais comuns.
+                As regras de CPF, CNPJ, EAN-13 e cartões usadas pela ferramenta, e respostas para as dúvidas mais comuns.
             </Topo>
             <div className="conteudo">
                 <ComoFunciona />
