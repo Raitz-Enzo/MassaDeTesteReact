@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import BotaoCopiar from "../comuns/BotaoCopiar.jsx";
 
-// Transforma o objeto cliente em pares [rótulo, valor] na mesma ordem do Projeto 2.
+// Transforma o objeto cliente em pares [rótulo, valor] na ordem em que aparecem na tela.
 function linhasDoCliente(c) {
     const pj = c.tipo === "Pessoa jurídica";
     const linhas = [

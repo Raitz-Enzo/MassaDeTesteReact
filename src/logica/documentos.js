@@ -1,6 +1,5 @@
-/* Regras de negócio do Massa de Teste (Incremento 1 do Projeto 2).
-   Funções puras, sem DOM e sem React: vieram do script.js praticamente sem mudança,
-   só ganharam "export" para serem importadas pelos componentes. */
+/* Regras de negócio do Massa de Teste: CPF, CNPJ (numérico e alfanumérico) e EAN-13.
+   Funções puras, sem DOM e sem React, compartilhadas com a versão em JavaScript puro. */
 
 // Região fiscal do CPF: o nono dígito indica onde ele foi emitido.
 export const REGIOES_CPF = [

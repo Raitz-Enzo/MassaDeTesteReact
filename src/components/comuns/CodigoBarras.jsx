@@ -1,6 +1,6 @@
 import { barrasEan13 } from "../../logica/documentos.js";
 
-// No Projeto 2 o SVG era montado com createElementNS; aqui é JSX declarativo.
+// O SVG é montado em JSX declarativo, sem createElementNS.
 export default function CodigoBarras({ codigo }) {
     const bits = barrasEan13(codigo);
     const largura = bits.length + 18;

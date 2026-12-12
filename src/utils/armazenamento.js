@@ -1,4 +1,4 @@
-/* localStorage protegido com try/catch (Incremento 3 do Projeto 2):
+/* localStorage protegido com try/catch:
    em navegação privada ou com armazenamento cheio a ferramenta segue funcionando. */
 
 export const CHAVE_PREFERENCIAS = "massaDeTeste.preferencias";

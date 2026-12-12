@@ -11,7 +11,7 @@ function mascaraCep(texto) {
 
 export default function ClienteFicticio({ tipoCliente, onAlterarTipo, onGerado, onCopiar, onAvisar }) {
     const [cep, setCep] = useState("");
-    // Incremento 5: o fetch saiu do componente e foi para services/ + hooks/useCliente.
+    // O fetch fica fora do componente: services/ + hooks/useCliente.
     const { resultado, carregando, erro, gerar } = useCliente();
 
     async function aoGerar(evento) {

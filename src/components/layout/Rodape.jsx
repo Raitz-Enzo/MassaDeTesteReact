@@ -3,7 +3,7 @@ import { Link } from "react-router";
 export default function Rodape() {
     return (
         <footer>
-            <p>Massa de Teste, desenvolvido por <a href="https://raitz-enzo.github.io/SitePessoal/" target="_blank" rel="noopener">Enzo Raitz</a> na disciplina Programação para Web 1 (UTFPR).</p>
+            <p>Massa de Teste, desenvolvido por <a href="https://raitz-enzo.github.io/SitePessoal/" target="_blank" rel="noopener">Enzo Raitz</a>, Analista de QA.</p>
             <p>
                 <a href="https://github.com/Raitz-Enzo/MassaDeTesteReact" target="_blank" rel="noopener noreferrer">Código no GitHub</a>
                 {" "}&middot;{" "}
