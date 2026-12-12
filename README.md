@@ -7,6 +7,8 @@ Gerador e validador de dados fictícios para testes de software: CPF, CNPJ (incl
 
 ![Massa de Teste em React no desktop](capturas/desk.png)
 
+Criado a partir da minha rotina como Analista de QA em ERP e Frente de Caixa, onde CPF, CNPJ e EAN-13 aparecem em quase todo roteiro de teste.
+
 ## Funcionalidades
 
 - **Documentos:** gerar CPF (com região fiscal), CNPJ, CNPJ alfanumérico e EAN-13, de 1 a 100 por vez, com ou sem pontuação, e o desenho do código de barras do EAN-13.
