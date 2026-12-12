@@ -1,5 +1,5 @@
 /* Regras de negócio do Massa de Teste: CPF, CNPJ (numérico e alfanumérico) e EAN-13.
-   Funções puras, sem DOM e sem React, compartilhadas com a versão em JavaScript puro. */
+   Funções puras, sem DOM e sem React. */
 
 // Região fiscal do CPF: o nono dígito indica onde ele foi emitido.
 export const REGIOES_CPF = [
