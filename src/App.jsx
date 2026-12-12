@@ -14,7 +14,7 @@ import NaoEncontrada from "./paginas/NaoEncontrada.jsx";
 
 const LIMITE_HISTORICO = 30;
 
-// Mesmo formato da versão em JavaScript puro: quem já usou a outra versão mantém preferências e histórico.
+// Preferências padrão; campos novos são mesclados com o que já estava salvo.
 const PREFERENCIAS_PADRAO = {
     tipo: "cpf", quantidade: "1", regiao: "", mascara: true, tipoCliente: "pf", tema: "",
     cartaoBandeira: "qualquer", cartaoTipo: "credito", cartaoQuantidade: "1", cartaoEspacos: true, cartaoVencido: false
