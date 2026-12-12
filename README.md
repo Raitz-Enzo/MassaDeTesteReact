@@ -1,9 +1,8 @@
-# Massa de Teste (React)
+# Massa de Teste
 
 Gerador e validador de dados fictícios para testes de software: CPF, CNPJ (inclusive o novo CNPJ alfanumérico), EAN-13, cartões de crédito e débito e clientes completos. Construído com **React**, **Vite** e **React Router**, publicado no GitHub Pages.
 
 **Acesse:** https://raitz-enzo.github.io/MassaDeTesteReact/
-&nbsp;·&nbsp; **Versão em JavaScript puro:** https://raitz-enzo.github.io/MassaDeTeste/ ([código](https://github.com/Raitz-Enzo/MassaDeTeste))
 &nbsp;·&nbsp; **Autor:** [Enzo Raitz](https://raitz-enzo.github.io/SitePessoal/)
 
 ![Massa de Teste em React no desktop](capturas/desk.png)
@@ -67,19 +66,7 @@ Principais decisões:
 - **Estado como fonte única da verdade.** Formulários controlados, preferências e histórico persistidos por `useLocalStorage`, que também sincroniza abas abertas.
 - **Camada de serviços.** Nenhum componente chama `fetch`: `services/http.js` concentra tempo limite de 8 s, verificação de `response.ok` e cancelamento com `AbortController`. Integrar outra API é criar um serviço e um hook, sem mexer nas telas.
 - **Rotas com React Router.** `/` (ferramentas), `/como-funciona` (cálculos e perguntas frequentes) e página 404. O build copia o `index.html` para `404.html` para os links diretos funcionarem no GitHub Pages.
-- **Compatibilidade com a versão em JavaScript puro.** As chaves do `localStorage` são as mesmas; quem usava a outra versão encontra o mesmo histórico e as mesmas preferências.
-
-## JavaScript puro x React
-
-| Aspecto | JavaScript puro | React |
-| --- | --- | --- |
-| Atualização da tela | manual: `createElement`, `innerHTML`, `hidden`, `classList` | declarativa: muda o estado e o React redesenha |
-| Organização | um arquivo por camada (`index.html`, `script.js`, `estilos.css`) | por responsabilidade: lógica, serviços, hooks, componentes, páginas |
-| APIs | `fetch` junto do código de tela | camada `services/` consumida por hooks |
-| Navegação | uma página com âncoras | rotas com React Router e página 404 |
-| Tamanho do JS | cerca de 31 KB (9 KB com gzip) | cerca de 294 KB (94 KB com gzip), por incluir React e React Router |
-
-Para uma ferramenta deste tamanho, a versão em JavaScript puro é menor e mostra o conteúdo mais rápido. A versão em React custa mais bytes, mas é mais fácil de manter e de crescer, como mostrou a inclusão do gerador de cartões: um módulo de lógica e dois componentes novos, sem alterar os geradores existentes.
+- **Fácil de estender.** O gerador de cartões entrou como um módulo de lógica e dois componentes novos, sem alterar os geradores existentes.
 
 ## Capturas
 
