@@ -3,6 +3,7 @@ import { podeCompartilhar, compartilhar } from "../../utils/navegador.js";
 import useCliente from "../../hooks/useCliente.js";
 import Cartao from "../comuns/Cartao.jsx";
 import DadosCliente from "./DadosCliente.jsx";
+import PerfilFinanceiro from "./PerfilFinanceiro.jsx";
 
 function mascaraCep(texto) {
     const digitos = texto.replace(/\D/g, "").slice(0, 8);
@@ -64,6 +65,7 @@ export default function ClienteFicticio({ tipoCliente, onAlterarTipo, onGerado, 
                     )}
                 </div>
             )}
+            {cliente && <PerfilFinanceiro key={cliente.documento} cliente={cliente} onCopiar={onCopiar} />}
         </Cartao>
     );
 }

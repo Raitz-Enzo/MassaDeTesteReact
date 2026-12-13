@@ -15,6 +15,7 @@ Criado a partir da minha rotina como Analista de QA em ERP e Frente de Caixa, on
 - **Cartões de crédito e débito:** Visa, Mastercard, Elo, American Express, Hipercard, Diners Club, Discover e JCB, com número válido no algoritmo de Luhn e no prefixo (BIN) da bandeira, nome do titular, validade (válida ou vencida, para testar recusas) e CVV com o tamanho certo (4 dígitos na Amex). Copiar um campo, o cartão completo ou todos, e exportar em `.txt`, `.csv` ou `.json`.
 - **Validador:** um ou vários valores de uma vez, com detecção do tipo (CPF, CNPJ, EAN-13 ou cartão com a bandeira) e o motivo do erro; importa `.txt` ou `.csv` para validar em lote.
 - **Cliente fictício** (pessoa física ou jurídica) com as APIs **Random User** e **ViaCEP** em paralelo, com dados de reserva se uma delas falhar.
+- **Perfil financeiro** (opcional, ligado ao cliente gerado): cenários adimplente, parcela atrasada, limite estourado e cliente novo sem histórico. Gera limite, ciclo do cartão (fechamento e vencimento), compras dos últimos 90 dias à vista ou parceladas, fatura atual calculada a partir das compras e parcelas do ciclo, atraso e saldo em conta. Seed fixa para reproduzir o mesmo perfil; exporta em `.json` ou `.csv`. As regras de coerência têm testes automáticos.
 - Copiar (Clipboard API), baixar `.txt`, `.csv` e `.json` (Blob) e compartilhar (Web Share API).
 - Histórico dos últimos 30 valores e preferências no `localStorage`, tema claro e escuro que segue o sistema.
 - Layout Mobile First, navegável pelo teclado.
@@ -29,6 +30,7 @@ npm run dev      # desenvolvimento em http://localhost:5173
 npm run build    # gera a pasta dist/ (com 404.html para as rotas no GitHub Pages)
 npm run preview  # serve o build localmente
 npm run lint     # oxlint
+npm test         # testes das regras do perfil financeiro (node:test)
 ```
 
 O deploy é automático: a cada push na `main`, o workflow `.github/workflows/deploy.yml` roda o lint, gera o build e publica no GitHub Pages.

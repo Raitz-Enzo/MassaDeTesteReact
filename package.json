@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\"",
-    "lint": "oxlint src",
+    "lint": "oxlint src testes",
+    "test": "node --test \"testes/*.test.js\"",
     "preview": "vite preview"
   },
   "dependencies": {
