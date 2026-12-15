@@ -6,7 +6,9 @@ const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL
 const dataBR = (iso) => iso.split("-").reverse().join("/");
 
 /* Módulo opcional do cliente fictício: gera um perfil financeiro sintético
-   ligado ao cliente atual. A regra fica em logica/perfilFinanceiro.js. */
+   ligado ao cliente atual. A regra fica em logica/perfilFinanceiro.js.
+   O componente é recriado a cada cliente gerado (key no pai), então cada
+   cliente novo começa com uma seed nova, visível e editável no campo. */
 export default function PerfilFinanceiro({ cliente, onCopiar }) {
     const [cenario, setCenario] = useState("adimplente");
     const [seed, setSeed] = useState(novaSeed);
@@ -24,7 +26,7 @@ export default function PerfilFinanceiro({ cliente, onCopiar }) {
     return (
         <div className="perfil-financeiro">
             <h3>Perfil financeiro (opcional)</h3>
-            <p className="dica">Limite, ciclo do cartão, compras dos últimos 90 dias e fatura calculada a partir delas. Tudo sintético. A mesma seed, no mesmo cenário e no mesmo dia, gera o mesmo perfil.</p>
+            <p className="dica">Limite, ciclo do cartão, compras dos últimos 90 dias e fatura calculada a partir delas. Tudo sintético. Cada cliente gerado recebe uma seed nova; para reproduzir um caso, digite a seed dele. A mesma seed, no mesmo cenário e no mesmo dia, gera o mesmo perfil.</p>
             <form className="opcoes" onSubmit={aoGerar}>
                 <p>
                     <label htmlFor="cenario-financeiro">Cenário</label>
@@ -35,9 +37,6 @@ export default function PerfilFinanceiro({ cliente, onCopiar }) {
                 <p>
                     <label htmlFor="seed-financeiro">Seed</label>
                     <input type="text" id="seed-financeiro" maxLength="40" value={seed} onChange={(e) => setSeed(e.target.value)} />
-                </p>
-                <p className="caixa">
-                    <button type="button" className="botao-secundario" onClick={() => setSeed(novaSeed())}>Nova seed</button>
                 </p>
                 <p className="caixa">
                     <button type="submit" className="botao">Gerar perfil</button>

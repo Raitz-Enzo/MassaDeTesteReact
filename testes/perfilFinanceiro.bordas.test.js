@@ -3,7 +3,7 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import {
-    CENARIOS, SITUACOES_FATURA, gerarPerfilFinanceiro, perfilParaCsv, lerDataReferencia, criarAleatorio
+    CENARIOS, SITUACOES_FATURA, gerarPerfilFinanceiro, perfilParaCsv, lerDataReferencia, criarAleatorio, novaSeed
 } from "../src/logica/perfilFinanceiro.js";
 
 const centavos = (v) => Math.round(v * 100);
@@ -262,6 +262,24 @@ describe("repetição e distribuição", () => {
         assert.ok(parceladas > 150, `parceladas ${parceladas}`);
         assert.ok(fechadas > 10, `fechadas ${fechadas}`);
         assert.ok(fimDeMes > 10, `fim de mês ${fimDeMes}`);
+    });
+});
+
+describe("seed nova a cada cliente", () => {
+    test("novaSeed gera códigos curtos, legíveis e praticamente sem repetição", () => {
+        const seeds = Array.from({ length: 5000 }, () => novaSeed());
+        for (const s of seeds) assert.match(s, /^[2-9A-HJKMNP-Z]{6}$/);
+        assert.ok(new Set(seeds).size >= 4990, `repetidas: ${5000 - new Set(seeds).size}`);
+    });
+
+    test("a seed sorteada reproduz o mesmo perfil quando digitada de novo", () => {
+        const hoje = new Date(2027, 5, 1);
+        for (let i = 0; i < 50; i++) {
+            const seed = novaSeed();
+            for (const cenario of Object.keys(CENARIOS)) {
+                assert.deepEqual(gerarPerfilFinanceiro({ seed, cenario, hoje }), gerarPerfilFinanceiro({ seed: ` ${seed} `, cenario, hoje }));
+            }
+        }
     });
 });
 

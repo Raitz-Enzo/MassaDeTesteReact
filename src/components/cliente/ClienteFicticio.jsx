@@ -12,6 +12,8 @@ function mascaraCep(texto) {
 
 export default function ClienteFicticio({ tipoCliente, onAlterarTipo, onGerado, onCopiar, onAvisar }) {
     const [cep, setCep] = useState("");
+    // Conta as gerações: muda a key do perfil financeiro e dá uma seed nova a cada cliente.
+    const [geracao, setGeracao] = useState(0);
     // O fetch fica fora do componente: services/ + hooks/useCliente.
     const { resultado, carregando, erro, gerar } = useCliente();
 
@@ -23,7 +25,10 @@ export default function ClienteFicticio({ tipoCliente, onAlterarTipo, onGerado, 
             return;
         }
         const novo = await gerar(cepLimpo, tipoCliente);
-        if (novo) onGerado(novo.cliente);
+        if (novo) {
+            setGeracao((n) => n + 1);
+            onGerado(novo.cliente);
+        }
     }
 
     const cliente = resultado?.cliente;
@@ -65,7 +70,7 @@ export default function ClienteFicticio({ tipoCliente, onAlterarTipo, onGerado, 
                     )}
                 </div>
             )}
-            {cliente && <PerfilFinanceiro key={cliente.documento} cliente={cliente} onCopiar={onCopiar} />}
+            {cliente && <PerfilFinanceiro key={geracao} cliente={cliente} onCopiar={onCopiar} />}
         </Cartao>
     );
 }

@@ -75,8 +75,12 @@ export function criarAleatorio(seed) {
     };
 }
 
+// Seed curta para mostrar na tela e digitar de novo: 6 caracteres sem 0/O e 1/I/L.
+const ALFABETO_SEED = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
 export function novaSeed() {
-    return Math.random().toString(36).slice(2, 8).toUpperCase();
+    let seed = "";
+    for (let i = 0; i < 6; i++) seed += ALFABETO_SEED[Math.floor(Math.random() * ALFABETO_SEED.length)];
+    return seed;
 }
 
 /* ---------- Datas (sempre em UTC, meia-noite, para não sofrer com horário de verão) ---------- */
