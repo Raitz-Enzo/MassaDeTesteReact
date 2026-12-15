@@ -152,6 +152,21 @@ function valorEmCentavos(aleatorio, min, max) {
 
 /* ---------- Gerador ---------- */
 
+// Aceita Date ou texto "AAAA-MM-DD" (lido como data local). Recusa o resto com mensagem clara.
+export function lerDataReferencia(hoje) {
+    if (typeof hoje === "string") {
+        const partes = /^(\d{4})-(\d{2})-(\d{2})$/.exec(hoje);
+        if (partes) {
+            const [a, m, d] = partes.slice(1).map(Number);
+            const data = new Date(a, m - 1, d);
+            if (data.getFullYear() === a && data.getMonth() === m - 1 && data.getDate() === d) return data;
+        }
+        throw new Error("Data de referência inválida: " + hoje);
+    }
+    if (!(hoje instanceof Date) || isNaN(hoje.getTime())) throw new Error("Data de referência inválida: " + hoje);
+    return hoje;
+}
+
 /**
  * Gera um perfil financeiro fictício.
  * @param {object} opcoes
@@ -161,10 +176,14 @@ function valorEmCentavos(aleatorio, min, max) {
  * @param {object} [opcoes.cliente] cliente gerado ({ nome, documento }) para ligar o perfil
  * @param {number} [opcoes.diaFechamento] força o dia de fechamento (1 a 31), útil em testes
  */
-export function gerarPerfilFinanceiro({ cenario = "adimplente", seed = novaSeed(), hoje = new Date(), cliente = null, diaFechamento } = {}) {
-    if (!CENARIOS[cenario]) throw new Error("Cenário desconhecido: " + cenario);
+export function gerarPerfilFinanceiro({ cenario = "adimplente", seed, hoje = new Date(), cliente = null, diaFechamento } = {}) {
+    if (typeof cenario !== "string" || !Object.hasOwn(CENARIOS, cenario)) throw new Error("Cenário desconhecido: " + cenario);
+    if (diaFechamento !== undefined && !(Number.isInteger(diaFechamento) && diaFechamento >= 1 && diaFechamento <= 31)) {
+        throw new Error("Dia de fechamento deve ser um inteiro de 1 a 31: " + diaFechamento);
+    }
+    seed = seed === undefined || seed === null || String(seed).trim() === "" ? novaSeed() : String(seed).trim();
     const aleatorio = criarAleatorio(seed + "|" + cenario);
-    const dataRef = normalizarData(hoje);
+    const dataRef = normalizarData(lerDataReferencia(hoje));
 
     // 1. Limite e ciclo
     const limite = cenario === "novo"
@@ -256,9 +275,12 @@ export function gerarPerfilFinanceiro({ cenario = "adimplente", seed = novaSeed(
         valorCentavos: valor
     })));
 
-    const ciclos = [...new Set(lancamentos.map((l) => l.ciclo))];
-    if (!ciclos.includes(0)) ciclos.push(0);
-    ciclos.sort((a, b) => a - b);
+    // Todos os ciclos do primeiro ao último lançamento, sem buracos: um mês
+    // sem compras aparece com fatura zerada em vez de sumir da lista.
+    const comLancamento = lancamentos.map((l) => l.ciclo);
+    const primeiro = Math.min(0, ...comLancamento);
+    const ultimo = Math.max(0, ...comLancamento);
+    const ciclos = Array.from({ length: ultimo - primeiro + 1 }, (_, i) => primeiro + i);
 
     const faturas = ciclos.map((k) => {
         const doCiclo = lancamentos.filter((l) => l.ciclo === k);
@@ -295,12 +317,12 @@ export function gerarPerfilFinanceiro({ cenario = "adimplente", seed = novaSeed(
     const [saldoMin, saldoMax] = faixasSaldo[cenario];
 
     return {
-        seed: String(seed),
+        seed,
         cenario,
         cenarioNome: CENARIOS[cenario].nome,
         dataReferencia: paraISO(dataRef),
         sintetico: true,
-        titular: cliente ? { nome: cliente.nome, documento: cliente.documento } : null,
+        titular: cliente ? { nome: cliente.nome ?? null, documento: cliente.documento ?? null } : null,
         conta: {
             abertura: paraISO(abertura),
             saldo: reais(valorEmCentavos(aleatorio, saldoMin, saldoMax))
