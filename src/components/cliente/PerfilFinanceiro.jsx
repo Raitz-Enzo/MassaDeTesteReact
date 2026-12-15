@@ -7,18 +7,16 @@ const dataBR = (iso) => iso.split("-").reverse().join("/");
 
 /* Módulo opcional do cliente fictício: gera um perfil financeiro sintético
    ligado ao cliente atual. A regra fica em logica/perfilFinanceiro.js.
-   O componente é recriado a cada cliente gerado (key no pai), então cada
-   cliente novo começa com uma seed nova, visível e editável no campo. */
+   Não há campo de seed: o componente é recriado a cada cliente gerado (key
+   no pai) e sorteia uma seed nova. Ela aparece no resultado e vai no JSON. */
 export default function PerfilFinanceiro({ cliente, onCopiar }) {
     const [cenario, setCenario] = useState("adimplente");
-    const [seed, setSeed] = useState(novaSeed);
+    const [seed] = useState(novaSeed);
     const [perfil, setPerfil] = useState(null);
 
     function aoGerar(evento) {
         evento.preventDefault();
-        const seedUsada = seed.trim() || novaSeed();
-        setSeed(seedUsada);
-        setPerfil(gerarPerfilFinanceiro({ cenario, seed: seedUsada, cliente }));
+        setPerfil(gerarPerfilFinanceiro({ cenario, seed, cliente }));
     }
 
     const prefixo = perfil ? `perfil-financeiro-${perfil.cenario}-${perfil.seed}` : "";
@@ -26,17 +24,13 @@ export default function PerfilFinanceiro({ cliente, onCopiar }) {
     return (
         <div className="perfil-financeiro">
             <h3>Perfil financeiro (opcional)</h3>
-            <p className="dica">Limite, ciclo do cartão, compras dos últimos 90 dias e fatura calculada a partir delas. Tudo sintético. Cada cliente gerado recebe uma seed nova; para reproduzir um caso, digite a seed dele. A mesma seed, no mesmo cenário e no mesmo dia, gera o mesmo perfil.</p>
+            <p className="dica">Limite, ciclo do cartão, compras dos últimos 90 dias e fatura calculada a partir delas. Tudo sintético. Cada cliente gerado recebe uma seed aleatória nova.</p>
             <form className="opcoes" onSubmit={aoGerar}>
                 <p>
                     <label htmlFor="cenario-financeiro">Cenário</label>
                     <select id="cenario-financeiro" value={cenario} onChange={(e) => setCenario(e.target.value)}>
                         {Object.entries(CENARIOS).map(([valor, c]) => <option key={valor} value={valor}>{c.nome}</option>)}
                     </select>
-                </p>
-                <p>
-                    <label htmlFor="seed-financeiro">Seed</label>
-                    <input type="text" id="seed-financeiro" maxLength="40" value={seed} onChange={(e) => setSeed(e.target.value)} />
                 </p>
                 <p className="caixa">
                     <button type="submit" className="botao">Gerar perfil</button>

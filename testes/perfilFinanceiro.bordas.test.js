@@ -272,7 +272,13 @@ describe("seed nova a cada cliente", () => {
         assert.ok(new Set(seeds).size >= 4990, `repetidas: ${5000 - new Set(seeds).size}`);
     });
 
-    test("a seed sorteada reproduz o mesmo perfil quando digitada de novo", () => {
+    test("clientes seguidos, cada um com sua seed sorteada, recebem perfis diferentes", () => {
+        const hoje = new Date(2027, 5, 1);
+        const perfis = Array.from({ length: 200 }, () => JSON.stringify(gerarPerfilFinanceiro({ seed: novaSeed(), hoje }).compras));
+        assert.ok(new Set(perfis).size >= 199);
+    });
+
+    test("a seed sorteada para o cliente reproduz o mesmo perfil ao gerar de novo", () => {
         const hoje = new Date(2027, 5, 1);
         for (let i = 0; i < 50; i++) {
             const seed = novaSeed();
